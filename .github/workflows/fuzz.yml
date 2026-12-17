@@ -1,0 +1,13 @@
+name: fuzz
+on:
+  schedule:
+    - cron: '45 6 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fuzz:
+    uses: partsfoundry/crate-workflows/.github/workflows/fuzz.yml@1d2ff66281e02c07012d484b215ca6dac2b2185a
+    with:
+      # Crash inputs are public. Set true only for a crate whose fuzz targets reach no unsafe code.
+      public-crash-inputs: false
