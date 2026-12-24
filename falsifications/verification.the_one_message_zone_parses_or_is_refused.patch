@@ -6,10 +6,12 @@ grant after the table said it did.
 Expected to fail: `assert_eq!(after, Some(at))` on `Control::Granted`, in a run of one message that
 carries a whole zone the stubbed parse accepts.
 
+Region: 1 src/grants.rs Grants::control sha256:ea6879911b64219412db42da674317c13189f88d55d4bf59fd9d8c1fd8e2dfb7
+
 diff --git a/src/grants.rs b/src/grants.rs
 --- a/src/grants.rs
 +++ b/src/grants.rs
-@@ -270,7 +270,6 @@ impl Grants {
+@@ -270,7 +270,6 @@
          match zone {
              Some(zone) => {
                  e.zone = zone;

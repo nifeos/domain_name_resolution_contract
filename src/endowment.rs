@@ -40,7 +40,6 @@ pub const fn port_and_transport_fields(word: u64) -> (u16, u64) {
 /// the resolver program; this one is here because the program that spawns the resolver and the
 /// test harness that spawns it both place it. Provisional.
 ///
-/// Name: provisional, milestone 892's lane (#2011), 2026-10-12 (UTC).
-/// After `moho_abi::socket::stack_slots::OWN_ADDRESS_SPACE_SLOT`; the pull request records no other name
-/// considered.
+/// Name: provisional, 2026-10-12 (UTC).
+/// After `moho_abi::socket::stack_slots::OWN_ADDRESS_SPACE_SLOT`. No other name is recorded.
 pub const OWN_SPACE_SLOT: u64 = 4;

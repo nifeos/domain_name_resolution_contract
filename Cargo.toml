@@ -33,7 +33,7 @@ manual_let_else = "warn"
 doc_markdown = "warn"
 
 # A harness stubs a function (`#[kani::stub]`), which Kani refuses without `-Z stubbing`. Kani reads
-# this table from the manifest where it runs, so script/verify and the falsification replay run this
+# this table from the manifest where it runs, so a proof run and the falsification replay run this
 # crate from its own directory and pass no flag.
 [package.metadata.kani]
 unstable = { stubbing = true }

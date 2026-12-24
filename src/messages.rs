@@ -32,8 +32,8 @@ pub fn grant_messages(badge: u32, zone: &[u8]) -> Option<impl Iterator<Item = (u
 /// The [`OPERATION_FORGET`] message that withdraws `badge`'s grant: the control word, and an unused
 /// second word. `None` for badge 0, the spawner's own, which holds no grant to withdraw.
 ///
-/// Name: provisional, milestone 892's lane (#2011), 2026-10-12 (UTC).
-/// The pull request records no other name considered.
+/// Name: provisional, 2026-10-12 (UTC).
+/// No other name is recorded.
 pub const fn forget_message(badge: u32) -> Option<(u64, u64)> {
     if badge == 0 {
         return None;
