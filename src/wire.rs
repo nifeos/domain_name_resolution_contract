@@ -78,8 +78,8 @@ pub const fn request(operation: u64) -> u64 {
 }
 
 /// The operation in any first word, client or control.
-pub const fn operation(first_word: u64) -> u64 {
-    first_word >> 56
+pub const fn operation(message_word: u64) -> u64 {
+    message_word >> 56
 }
 
 // =================================================================================================

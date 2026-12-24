@@ -24,7 +24,7 @@ jobs:
       # for that run; the dispatch is an Actions write on this repository.
       actions: write
       id-token: write
-    uses: partsfoundry/crate-workflows/.github/workflows/release.yml@1d2ff66281e02c07012d484b215ca6dac2b2185a
+    uses: partsfoundry/crate-workflows/.github/workflows/release.yml@1d2ff66281e02c07012d484b215ca6dac2b2185a # v33
     with:
       version: ${{ inputs.version }}
       dry-run: ${{ inputs.dry-run }}
