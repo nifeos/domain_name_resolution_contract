@@ -27,7 +27,7 @@
 //!
 //! Name: ratified 2026-10-18 (calef): `domain_name_resolution_contract`, to pair with the program
 //! `domain_name_resolver`. Refused `resolver_protocol` (the program, not the act), `dns_protocol`
-//! (§154 (the acronym test)) and `domain_name_resolution_protocol` (the suffix is `_contract`).
+//! (it fails the acronym test) and `domain_name_resolution_protocol` (the suffix is `_contract`).
 
 #![no_std]
 

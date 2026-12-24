@@ -74,7 +74,7 @@ pub const OPERATION_GRANT: u64 = 0x10;
 /// client ends, which is what lets a resolver serve more than [`MAXIMUM_GRANTS`] clients in its
 /// life.
 ///
-/// Name: provisional, milestone 892's lane (#2011), 2026-10-12 (UTC).
+/// Name: provisional, 2026-10-12 (UTC).
 /// `system_log_contract` has its own `OPERATION_FORGET`; the pull request records no other name
 /// considered.
 pub const OPERATION_FORGET: u64 = 0x11;

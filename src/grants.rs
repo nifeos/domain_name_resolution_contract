@@ -1,7 +1,7 @@
 //! **The grant table**: which badge may resolve which zone, and in which window its page lives.
 //! A module of its own so the crate root stays an index.
 //!
-//! Name: provisional, milestone 892's lane (#2011), 2026-10-12 (UTC), for the module and the file.
+//! Name: provisional, 2026-10-12 (UTC), for the module and the file.
 //! The pull request records no other name considered.
 
 use domain_name_stub_resolver::Name;

@@ -4,8 +4,7 @@
 # Its own workspace, the shape of the top-level `fuzz/` (see its Cargo.toml for why cargo-fuzz). It
 # lives in the crate's directory so it leaves with the crate, and the root Cargo.toml excludes it.
 #
-# Name: provisional, 2026-11-20. `fuzz`, matching the directory cargo-fuzz finds by convention, as
-# the top-level `fuzz` package and `crates/master_boot_record/fuzz` do.
+# The package is named `fuzz`, matching the directory cargo-fuzz finds by convention.
 
 [package]
 name = "fuzz"
