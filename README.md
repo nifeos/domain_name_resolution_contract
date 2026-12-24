@@ -5,6 +5,10 @@
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](https://github.com/nifeos/domain_name_resolution_contract#license)
 [![minimum Rust version](https://img.shields.io/badge/rust-1.88%2B-blue.svg)](https://github.com/nifeos/domain_name_resolution_contract/blob/main/Cargo.toml)
 
+**Retired.** This crate's code lives in `nifeos/moho_abi` as the module
+[`moho_abi::domain_name_resolution`](https://github.com/nifeos/moho_abi/blob/main/src/domain_name_resolution.rs).
+Depend on that module; this repository is kept for its history and takes no more changes.
+
 The contract between a confined name resolver, the program that spawns it, and the clients that ask
 it for Internet Protocol version 4 (IPv4) addresses. The resolver is a program of its own. It holds
 the one capability that can reach a name server, and it answers a client only for names inside the
