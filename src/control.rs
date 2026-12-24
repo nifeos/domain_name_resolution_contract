@@ -94,12 +94,12 @@ pub const fn control_word(operation: u64, offset: u8, total: u8, badge: u32) -> 
 /// A control word's `(operation, offset, total, badge)`.
 ///
 /// Name: provisional. Its origin is not recorded.
-pub const fn control_fields(first_word: u64) -> (u64, u8, u8, u32) {
+pub const fn control_fields(control_word: u64) -> (u64, u8, u8, u32) {
     (
-        first_word >> 56,
-        (first_word >> 48) as u8,
-        (first_word >> 40) as u8,
-        (first_word & 0xffff_ffff) as u32,
+        control_word >> 56,
+        (control_word >> 48) as u8,
+        (control_word >> 40) as u8,
+        (control_word & 0xffff_ffff) as u32,
     )
 }
 

@@ -213,8 +213,8 @@ impl Grants {
 
     /// **Take one control message from the spawner.** The caller has already established that it
     /// arrived with badge 0; this reads only the words.
-    pub fn control(&mut self, first_word: u64, second_word: u64) -> Control {
-        let (operation, offset, total, badge) = control_fields(first_word);
+    pub fn control(&mut self, control_word: u64, data_word: u64) -> Control {
+        let (operation, offset, total, badge) = control_fields(control_word);
         if operation == OPERATION_FORGET {
             return self.forget(badge);
         }
@@ -251,7 +251,7 @@ impl Grants {
         // still due. So the subtraction never wraps, and `start + n` is at most the total, which
         // the length check above holds to the buffer's size. The Kani harness in `verification`
         // checks it.
-        let bytes = second_word.to_le_bytes();
+        let bytes = data_word.to_le_bytes();
         let n = (e.text_bytes_total - e.text_bytes_received).min(8) as usize;
         let start = e.text_bytes_received as usize;
         // A byte at a time rather than `copy_from_slice`: Kani models a copy of a length it does
