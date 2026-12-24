@@ -75,9 +75,9 @@ fuzz_target!(|data: &[u8]| {
     }
 });
 
-fn step(grants: &mut Grants, seen: &mut Seen, asked: &Name, first: u64, data_word: u64) {
-    let (_, _, _, badge) = control_fields(first);
-    let result = grants.control(first, data_word);
+fn step(grants: &mut Grants, seen: &mut Seen, asked: &Name, control_word: u64, data_word: u64) {
+    let (_, _, _, badge) = control_fields(control_word);
+    let result = grants.control(control_word, data_word);
 
     match (result, control_answer(result.reply().word())) {
         (Control::Refused(why), Err(Some(answer))) => assert_eq!(why, answer),

@@ -2,7 +2,7 @@
 //! A module of its own so the crate root stays an index.
 //!
 //! Name: provisional, 2026-10-12 (UTC), for the module and the file.
-//! The pull request records no other name considered.
+//! No other name is recorded.
 
 use domain_name_stub_resolver::Name;
 
@@ -183,8 +183,8 @@ impl core::fmt::Debug for Entry {
 /// use domain_name_resolution_contract::{Denied, Grants, grant_messages};
 ///
 /// let mut grants = Grants::new();
-/// for (first_word, second_word) in grant_messages(7, b"example.test").unwrap() {
-///     grants.control(first_word, second_word);
+/// for (control_word, data_word) in grant_messages(7, b"example.test").unwrap() {
+///     grants.control(control_word, data_word);
 /// }
 /// let asked = Name::from_dotted("packages.example.test").unwrap();
 /// assert!(grants.check(7, &asked).is_ok());

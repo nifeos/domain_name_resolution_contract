@@ -6,11 +6,12 @@
 [![minimum Rust version](https://img.shields.io/badge/rust-1.88%2B-blue.svg)](https://github.com/nifeos/domain_name_resolution_contract/blob/main/Cargo.toml)
 
 The contract between a confined name resolver, the program that spawns it, and the clients that ask
-it for Internet Protocol version 4 (IPv4) addresses. The resolver is a program of its own. It holds the one capability that can reach a
-name server, and it answers a client only for names inside the zone its spawner granted it. This
-crate holds what the three parties agree on: the words each one sends, the page a name and its
-addresses cross in, and the grant table the resolver judges each name against. `no_std`, and its
-one dependency is `domain_name_stub_resolver`, whose `Name` a zone is.
+it for Internet Protocol version 4 (IPv4) addresses. The resolver is a program of its own. It holds
+the one capability that can reach a name server, and it answers a client only for names inside the
+zone the spawner granted that client. This crate holds what the three parties agree on: the words
+each one sends, the page a name and its addresses cross in, and the grant table the resolver judges
+each name against. `no_std`, and its one dependency is `domain_name_stub_resolver`, whose `Name` a
+zone is.
 
 On its own the crate sends nothing and maps nothing. It is useful with a resolver program, a
 spawner that grants zones, and a client library, which all link this one definition so they cannot
@@ -96,8 +97,8 @@ use domain_name_resolution_contract::{Denied, Grants, grant_messages};
 
 // A spawner grants badge 7 the zone `example.test`.
 let mut grants = Grants::new();
-for (first_word, second_word) in grant_messages(7, b"example.test").unwrap() {
-    grants.control(first_word, second_word);
+for (control_word, data_word) in grant_messages(7, b"example.test").unwrap() {
+    grants.control(control_word, data_word);
 }
 let asked = Name::from_dotted("packages.example.test").unwrap();
 assert!(grants.check(7, &asked).is_ok());

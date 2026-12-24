@@ -75,8 +75,7 @@ pub const OPERATION_GRANT: u64 = 0x10;
 /// life.
 ///
 /// Name: provisional, 2026-10-12 (UTC).
-/// `system_log_contract` has its own `OPERATION_FORGET`; the pull request records no other name
-/// considered.
+/// `system_log_contract` has its own `OPERATION_FORGET`. No other name is recorded.
 pub const OPERATION_FORGET: u64 = 0x11;
 
 // A control opcode is never also a client's, so the resolver cannot read one as the other.

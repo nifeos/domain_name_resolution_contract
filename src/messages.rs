@@ -33,7 +33,7 @@ pub fn grant_messages(badge: u32, zone: &[u8]) -> Option<impl Iterator<Item = (u
 /// second word. `None` for badge 0, the spawner's own, which holds no grant to withdraw.
 ///
 /// Name: provisional, 2026-10-12 (UTC).
-/// The pull request records no other name considered.
+/// No other name is recorded.
 pub const fn forget_message(badge: u32) -> Option<(u64, u64)> {
     if badge == 0 {
         return None;
