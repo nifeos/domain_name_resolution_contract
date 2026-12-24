@@ -6,10 +6,12 @@ pieces arrive the badge stays in force under the old one, and a half-sent re-gra
 Expected to fail: `assert_eq!(after, None)` on `Control::Partial`, in a run that grants a badge a
 zone and then sends that badge the first piece of a zone longer than eight bytes.
 
+Region: 1 src/grants.rs Grants::control sha256:523e491e680405e0c3ba75ad54ff2501a5df7c7caa4f73fb000cba8878859fee
+
 diff --git a/src/grants.rs b/src/grants.rs
 --- a/src/grants.rs
 +++ b/src/grants.rs
-@@ -240,7 +240,6 @@ impl Grants {
+@@ -240,7 +240,6 @@
              // A fresh grant, or a re-grant: the old zone stops applying now, not when the new one
              // completes, so there is never a moment where a half-sent zone is in force.
              e.badge = badge;

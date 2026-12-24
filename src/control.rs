@@ -74,9 +74,8 @@ pub const OPERATION_GRANT: u64 = 0x10;
 /// client ends, which is what lets a resolver serve more than [`MAXIMUM_GRANTS`] clients in its
 /// life.
 ///
-/// Name: provisional, milestone 892's lane (#2011), 2026-10-12 (UTC).
-/// `system_log_contract` has its own `OPERATION_FORGET`; the pull request records no other name
-/// considered.
+/// Name: provisional, 2026-10-12 (UTC).
+/// `system_log_contract` has its own `OPERATION_FORGET`. No other name is recorded.
 pub const OPERATION_FORGET: u64 = 0x11;
 
 // A control opcode is never also a client's, so the resolver cannot read one as the other.
@@ -94,12 +93,12 @@ pub const fn control_word(operation: u64, offset: u8, total: u8, badge: u32) -> 
 /// A control word's `(operation, offset, total, badge)`.
 ///
 /// Name: provisional. Its origin is not recorded.
-pub const fn control_fields(first_word: u64) -> (u64, u8, u8, u32) {
+pub const fn control_fields(control_word: u64) -> (u64, u8, u8, u32) {
     (
-        first_word >> 56,
-        (first_word >> 48) as u8,
-        (first_word >> 40) as u8,
-        (first_word & 0xffff_ffff) as u32,
+        control_word >> 56,
+        (control_word >> 48) as u8,
+        (control_word >> 40) as u8,
+        (control_word & 0xffff_ffff) as u32,
     )
 }
 
